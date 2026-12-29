@@ -11,7 +11,11 @@ from src.linux.Acciones import Acciones
 from src.linux.GestorGestos import GestorGestos
 # Conexiones estándar de los 21 puntos clave de la mano
 
-class CVMano:
+class CVMano:  
+    HAND_MAP = {
+    "Left": "Right",
+    "Right": "Left",
+}
 
     
     def __init__(self, camera_index=0):
@@ -64,7 +68,10 @@ class CVMano:
             for hand_landmarks, handedness in zip(detection_result.hand_landmarks, detection_result.handedness):
                 landmark_points = []
 
-                hand= handedness[0].category_name
+                hand= handedness[0].category_name #obtiene la mano si es derecha o izquierda
+                
+                raw_hand = handedness[0].category_name
+                hand = self.HAND_MAP.get(raw_hand, raw_hand)
                 # Obtener coordenadas en píxeles de cada punto clave
                 for lm in hand_landmarks:
                     x = int(lm.x * self.width)
@@ -74,7 +81,6 @@ class CVMano:
                     cv2.circle(frame, (x, y), 4, (0, 0, 255), -1)
 
                 
-
                 # DESPUÉS (poner esto):
                 self.ultimo_landmarks[hand] = landmark_points  # guardar para captura desde UI
 
