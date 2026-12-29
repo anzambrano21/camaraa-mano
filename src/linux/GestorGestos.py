@@ -30,7 +30,7 @@ class GestorGestos:
         })
         with open(self.dir_gestos, 'w') as f:
             json.dump({"gestos": self.gestos})
-    def eliminar_gestos(self,id):
+    def eliminar_gesto(self,id):
         gestosB=self.gestos
         gestosB.pop(id)
     def _dedos_extendidos(self,landmarks, mano):

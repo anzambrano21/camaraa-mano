@@ -124,22 +124,22 @@ def main(page: ft.Page):
     def crear_lista_gestos():
         """Genera la lista de gestos guardados con botón eliminar"""
         items = []
-        for gesto in Detector.gestor.gestos:
+        for idx, gesto in enumerate(Detector.gestor.gestos, start=0):
             items.append(
                 ft.ListTile(
-                    leading=ft.Icon(ft.Icons.GESTURE),
+                     # o ft.Icon(ft.Icons.GESTURE)
                     title=ft.Text(gesto["nombre"]),
                     subtitle=ft.Text(f"Mano: {gesto['mano']} | {gesto['accion']['tipo']}: {gesto['accion']['valor']}"),
                     trailing=ft.IconButton(
                         ft.Icons.DELETE,
-                        on_click=lambda e, gid=gesto["id"]: eliminar_gesto(gid)
+                        on_click=lambda e, gid=gesto["id"], idx=idx: eliminar_gesto(idx)
                     ),
                 )
             )
         return items
 
-    def eliminar_gesto(gesto_id):
-        Detector.gestor.eliminar_gesto(gesto_id)
+    def eliminar_gesto(idx):
+        Detector.gestor.eliminar_gesto(idx)
         lista_gestos_column.controls = crear_lista_gestos()
         page.update()
 
