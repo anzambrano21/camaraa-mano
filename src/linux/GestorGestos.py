@@ -29,10 +29,12 @@ class GestorGestos:
             "accion": accion
         })
         with open(self.dir_gestos, 'w') as f:
-            json.dump({"gestos": self.gestos})
+            json.dump({"gestos": self.gestos}, f, indent=4)
     def eliminar_gesto(self,id):
         gestosB=self.gestos
         gestosB.pop(id)
+        with open(self.dir_gestos, 'w') as f:
+            json.dump({"gestos": gestosB}, f, indent=4)
     def _dedos_extendidos(self,landmarks, mano):
         dedos=[]
         dedos.append(self._distancia(landmarks[4], landmarks[0]) > self._distancia(landmarks[3], landmarks[0]))
